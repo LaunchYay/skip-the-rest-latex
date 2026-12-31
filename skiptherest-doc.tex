@@ -1,0 +1,118 @@
+% Documentation of the package skiptherest. License: LPPL 1.3c or later.
+\documentclass[a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{skiptherest}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={The package skiptherest},pdfauthor={Skip The Rest}}
+\newcommand\cs[1]{\texttt{\textbackslash#1}}
+\title{The package \texttt{skiptherest}\\[1ex]\large What online software costs a team, with sources}
+\author{Skip The Rest\\\url{https://skiptherest.com}}
+\date{Version 0.1.0, 31 December 2026}
+\begin{document}
+\maketitle
+
+A budget or a proposal often names software with a price that nobody can check a month later.
+This package puts the price there with the page of the maker that shows it and the day it was seen.
+
+The data is one dated file, \texttt{skiptherest-team-costs-2026-12.csv}: 184 tools for teams of 1, 5, 10, 25 and 50 people.
+The prices were read between 24 and 29 December 2026 and stay as they were on those days,
+so a document gives the same sums whenever you compile it. The package never goes online.
+For the prices of today see \url{https://skiptherest.com/guides/free-plans}.
+
+\section{A table}
+
+\begin{verbatim}
+\begin{softwarecosts}[people=10]
+  \tool{Calendly}
+  \tool{Clockify}
+  \tool[people=2]{Help Scout}
+  \tool[amount=12, plan=Hosting]{Our own wiki}
+\end{softwarecosts}
+\end{verbatim}
+
+\begin{softwarecosts}[people=10]
+  \tool{Calendly}
+  \tool{Clockify}
+  \tool[people=2]{Help Scout}
+  \tool[amount=12, plan=Hosting]{Our own wiki}
+\end{softwarecosts}
+
+The environment \texttt{softwarecosts} takes these options:
+\begin{description}
+  \item[\texttt{people}] The size of the team, for every tool without a size of its own. A whole number from 1 to 50, at first 1.
+  \item[\texttt{total}] \texttt{false} leaves the last row out. Dollars and euros are never converted, so they stay two sums.
+  \item[\texttt{credit}] \texttt{false} leaves out the line under the table. The data asks you to name Skip The Rest, so do it elsewhere then.
+  \item[\texttt{width}] The width of the table, at first that of the line.
+\end{description}
+
+Inside it, \verb|\tool[|\emph{options}\verb|]{|\emph{name}\verb|}| adds a row. Capitals in the name don't matter.
+\begin{description}
+  \item[\texttt{people}] A size for this tool alone.
+  \item[\texttt{amount}] Makes it a row of your own: what it costs a month, as a plain number.
+    With it go \texttt{currency} (\texttt{USD} at first, or \texttt{EUR}), \texttt{plan} and \texttt{source}, a web address.
+\end{description}
+
+\section{A sentence}
+
+\begin{verbatim}
+Calendly is \SoftwareCostNote[people=10]{Calendly}.
+For one person it is \SoftwareCost{Calendly}.
+\end{verbatim}
+
+Calendly is \SoftwareCostNote[people=10]{Calendly}.
+For one person it is \SoftwareCost{Calendly}.
+
+\cs{SoftwareCost} gives the price alone and \cs{SoftwareCostNote} adds the size of the team and a footnote with the source.
+Both take \texttt{people}.
+
+\section{Something of your own}
+
+\begin{verbatim}
+\GetSoftwareCost[people=25]{Clockify}
+Clockify asks \SoftwareCostSays, on the plan \SoftwareCostPlan.
+\end{verbatim}
+
+\GetSoftwareCost[people=25]{Clockify}%
+Clockify asks \SoftwareCostSays, on the plan \SoftwareCostPlan.
+
+\cs{GetSoftwareCost} prints nothing and sets these macros:
+\begin{description}
+  \item[\cs{SoftwareCostSays}] The answer in words, as in the table.
+  \item[\cs{SoftwareCostAnswer}] One of \texttt{sum}, \texttt{at most}, \texttt{free}, \texttt{by use}, \texttt{on request}, \texttt{not known} and \texttt{not sold}.
+  \item[\cs{SoftwareCostAmount}] The sum for a month as a plain number, for your own arithmetic. Empty where there is none.
+  \item[\cs{SoftwareCostCurrency}] \texttt{USD}, \texttt{EUR} or empty.
+  \item[\cs{SoftwareCostPlan}, \cs{SoftwareCostSource}, \cs{SoftwareCostSeen}] The plan, the page and the day.
+  \item[\cs{SoftwareCostPeople}] The size of the team that the answer is for.
+\end{description}
+
+\cs{SoftwareCostSetup} sets options for all that follows: \verb|\SoftwareCostSetup{people=10}|.
+
+\section{What a price means}
+
+The sum is that of the cheapest plan that covers that many people, paid by the month.
+For a few tools only a price for a year at once was found, and then it is a twelfth of that.
+\emph{At most} says that the sum is right, but that a cheaper plan of the same maker may do as well.
+\emph{Free} is a plan that costs nothing and covers that many people; a trial doesn't count.
+
+A size between those in the data gets the answer of the next size up: for 7 people it is that for 10, and the text and the table say so.
+
+Taxes, discounts, add-ons and extra use are left out, and a plan that covers the people may lack a feature that you need.
+How the prices are read and checked: \url{https://skiptherest.com/how-we-check}.
+
+\section{The tools}
+
+\cs{SoftwareCostNames} prints them all with commas between them. With another separator, \verb|\SoftwareCostNames[\par]|, each stands on a line of its own.
+
+{\small\raggedright\SoftwareCostNames.\par}
+
+\section{License}
+
+The package is under the \LaTeX\ Project Public License, version 1.3c or later. The data is under CC~BY~4.0: name Skip The Rest when you use it.
+An AI agent helped to write this package.
+
+\end{document}
